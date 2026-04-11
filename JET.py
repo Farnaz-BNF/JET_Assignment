@@ -18,5 +18,12 @@ response = requests.get(URL, headers=headers)
 # return response in a json file
 data = response.json()
 
+# get restaurants from the json file (data)
+restaurants = data.get("restaurants", []) # ta handle KeyError, returns an empty list if the key doesn't exist
+
+# loop through the first 10 restaurants
+
+
 # test the code
-print("Number of restaurants:", len(data["restaurants"]))
+for restaurant in restaurants[:10]:
+    print(restaurant)
