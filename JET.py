@@ -24,6 +24,7 @@ restaurants = data.get("restaurants", []) # ta handle KeyError, returns an empty
 # loop through the first 10 restaurants
 
 
-# test the code
+# test the code with postcode= EC4M7RF
+# remember to check the code with other postcodes!
 for restaurant in restaurants[:10]:
     print(restaurant)
