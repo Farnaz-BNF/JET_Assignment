@@ -1,10 +1,14 @@
 import requests
+import sys
 from tabulate import tabulate
 
 
 def get_url(postcode):
-    # get input from the user
-    postcode = input("give a UK formatted postcode:")
+    if len (sys.argv) > 1:
+        postcode = sys.argv[1]
+    else:
+        # get input from the user
+        postcode = input("give a UK formatted postcode:")
 
     url = f"https://uk.api.just-eat.io/discovery/uk/restaurants/enriched/bypostcode/{postcode}"
 
