@@ -1,4 +1,5 @@
 import requests
+from tabulate import tabulate
 
 
 def get_url(postcode):
@@ -61,12 +62,18 @@ def display_results(results):
         print("~" * 50)
 
 
+def display_results_table(results):
+    headers = results[0].keys()
+    rows = [x.values() for x in results]
+    print(tabulate(rows, headers, tablefmt="grid"))
+
+
 def main():
     url = get_url(postcode="")
     data = get_data(url)
     restaurants = get_resturants(data)
     r_info = process_restaurants(restaurants)
-    display_results(r_info)
+    display_results_table(r_info)
 
 
 if __name__ == "__main__":
