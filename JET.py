@@ -28,8 +28,20 @@ for restaurant in restaurants[:10]:
 
     # cusines
     cusines_list = restaurant.get("cusines", []) # if no cusine, returns empty list
+    cusines = ", ".join([c.get("name", "") for c in cusines_list])
+
+    # rating
+    rating = restaurant.get("rating", {}).get("starRating", "N\A")
+
+    # address
+    address_data = restaurant.get("address", {})
+    address = f"{address_data.get('firstLine', ''), address_data.get('city', '')}"
 
 # test the code with postcode= EC4M7RF
 # remember to check the code with other postcodes
-for restaurant in restaurants[:1]:
-    print(name, cusines_list)
+for restaurant in restaurants[:10]:
+    print("name:", name)
+    print("cusine:", cusines)
+    print("rating:", rating)
+    print("address:", address)
+    print("===================================")
