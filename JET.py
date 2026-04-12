@@ -22,9 +22,14 @@ data = response.json()
 restaurants = data.get("restaurants", []) # ta handle KeyError, returns an empty list if the key doesn't exist
 
 # loop through the first 10 restaurants
+for restaurant in restaurants[:10]:
+    # name
+    name = restaurant.get("name", "N/A") # if no name, returns not available (N/A)
 
+    # cusines
+    cusines_list = restaurant.get("cusines", []) # if no cusine, returns empty list
 
 # test the code with postcode= EC4M7RF
-# remember to check the code with other postcodes!
-for restaurant in restaurants[:10]:
-    print(restaurant)
+# remember to check the code with other postcodes
+for restaurant in restaurants[:1]:
+    print(name, cusines_list)
