@@ -21,27 +21,36 @@ data = response.json()
 # get restaurants from the json file (data)
 restaurants = data.get("restaurants", []) # ta handle KeyError, returns an empty list if the key doesn't exist
 
+print(f"found {len(restaurants)} restaurants") # check!! (remove later)
+
+results = []
+
 # loop through the first 10 restaurants
 for restaurant in restaurants[:10]:
+    r = {} # store the restaurants to add to results
+
     # name
-    name = restaurant.get("name", "N/A") # if no name, returns not available (N/A)
+    r["name"] = restaurant.get("name", "N/A") # if no name, returns not available (N/A)
 
     # cusines
     cusines_list = restaurant.get("cusines", []) # if no cusine, returns empty list
-    cusines = ", ".join([c.get("name", "") for c in cusines_list])
+    r["cusines"] = ", ".join([c.get("name", "") for c in cusines_list])
 
     # rating
-    rating = restaurant.get("rating", {}).get("starRating", "N\A")
+    r["rating"] = restaurant.get("rating", {}).get("starRating", "N/A")
 
     # address
     address_data = restaurant.get("address", {})
-    address = f"{address_data.get('firstLine', ''), address_data.get('city', '')}"
+    r["address"] = f"{address_data.get('firstLine', ''), address_data.get('city', '')}"
+
+    results.append(r)
+
 
 # test the code with postcode= EC4M7RF
 # remember to check the code with other postcodes
-for restaurant in restaurants[:10]:
-    print("name:", name)
-    print("cusine:", cusines)
-    print("rating:", rating)
-    print("address:", address)
-    print("===================================")
+for r in results:
+    print("name:", r.get("name"))
+    print("cusine:", r.get("cusines"))
+    print("rating:", r.get("rating"))
+    print("address:", r.get("address"))
+    print("="*20)
