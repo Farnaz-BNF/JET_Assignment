@@ -1,61 +1,50 @@
-import json
-
 import requests
 
 
 def get_url(postcode):
     # get input from the user
-    postcode = input("give a UK formatted postcode:")
+    # postcode = input("give a UK formatted postcode:")
+    postcode = "EC4M7RF"
 
-    # build the URL to work with
     url = f"https://uk.api.just-eat.io/discovery/uk/restaurants/enriched/bypostcode/{postcode}"
 
     return url
 
 
-def get_data(url: str):
-    # make API request
+def get_data(url):
+    # with user-agent header API thinks I'm a browser
     headers = {"User-Agent": "Mozilla/5.0"}
-    # with headers, API thinks I'm a browser and returns json
     response = requests.get(url, headers=headers)
-
-    # return response in a json file
     data = response.json()
 
     return data
 
 
-def get_resturants(data: json):
-    # get restaurants from the json file (data)
+def get_resturants(data):
     restaurants = data.get(
         "restaurants", []
     )  # ta handle KeyError, returns an empty list if the key doesn't exist
     return restaurants
 
 
-def display_info(restaurants):
+def process_restaurants(restaurants):
     results = []
 
-    # loop through the first 10 restaurants
     for restaurant in restaurants[:10]:
-        r = {}  # store the restaurants to add to results
+        r = {}
 
-        # name
         r["name"] = restaurant.get(
             "name", "N/A"
         )  # if no name, returns not available (N/A)
 
-        # cusines
-        cusines_list = restaurant.get("cusines", [])  # if no cusine, returns empty list
-        r["cusines"] = ", ".join([c.get("name", "") for c in cusines_list])
+        cusines_list = restaurant.get("cuisines", [])
+        r["cuisines"] = ", ".join([c.get("name", "") for c in cusines_list])
 
-        # rating
         r["rating"] = restaurant.get("rating", {}).get("starRating", "N/A")
 
-        # address
         address_data = restaurant.get("address", {})
         r["address"] = (
-            f"{address_data.get('firstLine', ''), address_data.get('city', '')}"
+            f"{address_data.get('firstLine', '')}, {address_data.get('city', '')}"
         )
 
         results.append(r)
@@ -63,23 +52,21 @@ def display_info(restaurants):
     return results
 
 
-# test the code with postcode= EC4M7RF
-# remember to check the code with other postcodes
-def r_print(results):
+def display_results(results):
     for r in results:
         print("name:", r.get("name"))
-        print("cusine:", r.get("cusines"))
+        print("cuisine:", r.get("cuisines"))
         print("rating:", r.get("rating"))
         print("address:", r.get("address"))
-        print("=" * 20)
+        print("~" * 50)
 
 
 def main():
     url = get_url(postcode="")
     data = get_data(url)
     restaurants = get_resturants(data)
-    r_info = display_info(restaurants)
-    r_print(r_info)
+    r_info = process_restaurants(restaurants)
+    display_results(r_info)
 
 
 if __name__ == "__main__":
