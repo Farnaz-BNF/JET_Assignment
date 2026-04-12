@@ -18,7 +18,6 @@ The provided API address is [HERE](https://uk.api.just-eat.io/discovery/uk/resta
 - The API is publicly accessible.
 - The postcode provided returns valid restaurant data.
 - Some restaurants may have missing fields, therefore basic handling is applied.
-- Rating values are already numeric or converted where necessary.
 - Only show first 10 restaurants.
 
 **Possible Improvements:**

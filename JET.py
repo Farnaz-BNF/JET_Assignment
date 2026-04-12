@@ -4,8 +4,7 @@ from tabulate import tabulate
 
 def get_url(postcode):
     # get input from the user
-    # postcode = input("give a UK formatted postcode:")
-    postcode = "EC4M7RF"
+    postcode = input("give a UK formatted postcode:")
 
     url = f"https://uk.api.just-eat.io/discovery/uk/restaurants/enriched/bypostcode/{postcode}"
 
