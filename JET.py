@@ -1,13 +1,16 @@
-# import libraries
 import json
 
 import requests
 
-# get input from the user
-postcode = input("give a UK formatted postcode:")
 
-# build the URL to work with
-url = f"https://uk.api.just-eat.io/discovery/uk/restaurants/enriched/bypostcode/{postcode}"
+def get_url(postcode):
+    # get input from the user
+    postcode = input("give a UK formatted postcode:")
+
+    # build the URL to work with
+    url = f"https://uk.api.just-eat.io/discovery/uk/restaurants/enriched/bypostcode/{postcode}"
+
+    return url
 
 
 def get_data(url: str):
@@ -28,9 +31,6 @@ def get_resturants(data: json):
         "restaurants", []
     )  # ta handle KeyError, returns an empty list if the key doesn't exist
     return restaurants
-
-
-# print(f"found {len(restaurants)} restaurants")  # check!! (remove later)
 
 
 def display_info(restaurants):
@@ -65,8 +65,6 @@ def display_info(restaurants):
 
 # test the code with postcode= EC4M7RF
 # remember to check the code with other postcodes
-
-
 def r_print(results):
     for r in results:
         print("name:", r.get("name"))
@@ -77,6 +75,7 @@ def r_print(results):
 
 
 def main():
+    url = get_url(postcode="")
     data = get_data(url)
     restaurants = get_resturants(data)
     r_info = display_info(restaurants)
